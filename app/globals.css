@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Theme tokens. light-dark() follows the OS colour scheme;
+   set data-theme="light" | "dark" on <html> to force one. */
+:root {
+  color-scheme: light dark;
+  --s-base: light-dark(#ede7dc, #141a28);
+  --s-raised: light-dark(#f8f5ee, #1d2437);
+  --s-sunk: light-dark(#e4dccb, #0f1521);
+  --s-inv: light-dark(#28324b, #00c9a4);
+  --t-inv: light-dark(#f8f5ee, #141a28);
+  --t1: light-dark(#28324b, #f1ede4);
+  --t2: light-dark(#6b6459, #a8a093);
+  --brd: light-dark(#ded6c4, rgba(241, 237, 228, 0.13));
+  --ver-fg: light-dark(#0b7a68, #3fd6b8);
+  --ver-bg: light-dark(#e1f3ef, rgba(63, 214, 184, 0.14));
+  --pen-fg: light-dark(#8a6600, #f8be01);
+  --pen-bg: light-dark(#fdf3d9, rgba(248, 190, 1, 0.14));
+  --tint: light-dark(#c9f5ec, rgba(0, 201, 164, 0.18));
+  --wash: light-dark(#6fe3cc, rgba(0, 201, 164, 0.22));
+  --m-land: light-dark(#ede7dc, #141a28);
+  --m-water: light-dark(#c9f5ec, #0f2a2a);
+  --m-road: light-dark(#f8f5ee, #28324b);
+  --m-edge: light-dark(#ded6c4, #0f1521);
+  --m-minor: light-dark(#f3efe6, #1d2437);
+  --m-bldg: light-dark(#e4dccb, #1a2130);
+  --m-green: light-dark(#dde9da, #16241f);
+  --m-label: light-dark(#6b6459, #a8a093);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+
+  --color-navy-900: #141a28;
+  --color-navy-800: #1d2437;
+  --color-navy-700: #28324b;
+  --color-teal-700: #00695a;
+  --color-teal-600: #00967d;
+  --color-teal-500: #00c9a4;
+  --color-teal-300: #6fe3cc;
+  --color-paper: #f8f5ee;
+  --color-cream: #f1ede4;
+
+  --color-base: var(--s-base);
+  --color-raised: var(--s-raised);
+  --color-sunk: var(--s-sunk);
+  --color-inv: var(--s-inv);
+  --color-on-inv: var(--t-inv);
+  --color-ink: var(--t1);
+  --color-muted: var(--t2);
+  --color-line: var(--brd);
+  --color-ver: var(--ver-fg);
+  --color-ver-bg: var(--ver-bg);
+  --color-pen: var(--pen-fg);
+  --color-pen-bg: var(--pen-bg);
+  --color-tint: var(--tint);
+  --color-map-label: var(--m-label);
+  --color-map-land: var(--m-land);
+
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+}
+@theme {
+  --breakpoint-nav: 761px;
+  --breakpoint-map: 900px;
+}
+
+@layer base {
+  * { min-width: 0; }
+  body {
+    background: var(--s-base);
+    color: var(--t1);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2.5px solid #00967d; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+/* SVG map text: paint-order halos are clearer as plain CSS. */
+@layer components {
+  .alab { font-size: 12px; font-weight: 600; fill: var(--m-label); paint-order: stroke; stroke: var(--m-land); stroke-width: 3px; text-anchor: middle; pointer-events: none; }
+  .alab-big { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+  .alab-park { fill: light-dark(#4f7a4a, #7fa679); }
+  .rlab { font-weight: 600; fill: var(--m-label); paint-order: stroke; stroke: var(--m-road); pointer-events: none; }
+}

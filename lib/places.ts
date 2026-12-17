@@ -1,0 +1,3 @@
+export const AREAS: [string, number, number, number?][] = [['Westlands',600,385,1],['Kileleshwa',520,610],['Lavington',330,640],['Kilimani',660,880],['CBD',1060,672,1],['Upper Hill',900,800],['Industrial Area',1310,880],['Eastleigh',1250,610],['Buruburu',1610,720],['Kasarani',1640,260],['Gigiri',1210,170],['Karen',380,1300,1],["Lang'ata",610,1150],['South B',1150,960],['Embakasi',1760,960],['Nairobi National Park',1240,1290,2],['Karura Forest',1020,230,2],['Ngong Forest',320,1050,2],['JKIA',1790,1160,1]];
+
+export const PLACES: [string, string][] = [['kilimani','Kilimani (you)'],['jkia','JKIA'],['westlands','Westlands'],['cbd','CBD'],['gigiri','Gigiri'],['roysambu','Roysambu, Thika Road'],['buruburu','Buruburu'],['karen','Karen'],['cabanas','Cabanas, Mombasa Road']];
