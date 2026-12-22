@@ -30,23 +30,23 @@ const steps = [
     text: "A Voita Scout on site checks it in person. Only then does it get the confirmed stamp.",
     icon: <VerifiedStamp className={ic} />,
   },
-  {
-    title: "It clears itself",
-    text: "When drivers say it's gone, the pin fades out. Floods clear in hours, potholes when they're filled.",
-    icon: (
-      <svg viewBox="0 0 52 52" className={ic} aria-hidden="true">
-        <circle cx="26" cy="26" r="22" fill="var(--s-sunk)" />
-        <path
-          d="M17 26.5l6 6 12-13"
-          stroke="var(--t2)"
-          strokeWidth="3.2"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
+  // {
+  //   title: "It clears itself",
+  //   text: "When drivers say it's gone, the pin fades out. Floods clear in hours, potholes when they're filled.",
+  //   icon: (
+  //     <svg viewBox="0 0 52 52" className={ic} aria-hidden="true">
+  //       <circle cx="26" cy="26" r="22" fill="var(--s-sunk)" />
+  //       <path
+  //         d="M17 26.5l6 6 12-13"
+  //         stroke="var(--t2)"
+  //         strokeWidth="3.2"
+  //         fill="none"
+  //         strokeLinecap="round"
+  //         strokeLinejoin="round"
+  //       />
+  //     </svg>
+  //   ),
+  // },
 ];
 
 export default function Reports() {

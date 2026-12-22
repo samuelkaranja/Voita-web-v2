@@ -23,20 +23,20 @@ const cards = [
       </svg>
     ),
   },
-  {
-    title: "The price, before you commit",
-    text: "Flat, confirmed, and unchanged afterwards.",
-    href: "#app",
-    bg: "from-[#d9cfb8] to-[#b0a184]",
-    art: (
-      <span className="text-[54px] font-extrabold tracking-[-0.03em] text-navy-700">
-        <span className="mr-[.14em] align-[.42em] text-[60%] opacity-55">
-          KES
-        </span>
-        800
-      </span>
-    ),
-  },
+  // {
+  //   title: "The price, before you commit",
+  //   text: "Flat, confirmed, and unchanged afterwards.",
+  //   href: "#app",
+  //   bg: "from-[#d9cfb8] to-[#b0a184]",
+  //   art: (
+  //     <span className="text-[54px] font-extrabold tracking-[-0.03em] text-navy-700">
+  //       <span className="mr-[.14em] align-[.42em] text-[60%] opacity-55">
+  //         KES
+  //       </span>
+  //       800
+  //     </span>
+  //   ),
+  // },
   {
     title: "Plan the whole trip",
     text: "Live road reports and decent stops along your route.",
@@ -97,7 +97,7 @@ export default function More() {
             <a
               key={c.title}
               href={c.href}
-              className={`relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-xl bg-linear-160 p-[22px] before:absolute before:inset-0 before:bg-linear-to-b before:from-transparent before:from-40% before:to-navy-900/72 ${c.bg}`}
+              className={`relative flex aspect-4/4 flex-col justify-end overflow-hidden rounded-xl bg-linear-160 p-[22px] before:absolute before:inset-0 before:bg-linear-to-b before:from-transparent before:from-40% before:to-navy-900/72 ${c.bg}`}
             >
               <span className="absolute inset-x-0 top-0 grid h-[62%] place-items-center">
                 {c.art}

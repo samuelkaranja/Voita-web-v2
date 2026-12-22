@@ -7,8 +7,8 @@ import { btnPrimary, btnSize } from "@/lib/styles";
 const links = [
   ["map", "Road intelligence"],
   ["reports", "How reports work"],
-  ["groups", "Groups"],
   ["washrooms", "Washrooms"],
+  ["groups", "Groups"],
   ["more", "Garages and Scouts"],
   ["work", "Work with Voita"],
 ];
@@ -24,14 +24,20 @@ function useActiveSection() {
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null)
       // page order, which differs from menu order
-      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      .sort((a, b) =>
+        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+          ? -1
+          : 1,
+      );
 
     let frame = 0;
     const update = () => {
       frame = 0;
       // A section becomes active once its top passes this line.
       const line = window.innerHeight * 0.4;
-      const current = sections.filter((el) => el.getBoundingClientRect().top <= line).pop();
+      const current = sections
+        .filter((el) => el.getBoundingClientRect().top <= line)
+        .pop();
       setActive(current?.id ?? "map");
     };
     const onScroll = () => {
@@ -60,7 +66,8 @@ export default function Header() {
     const nav = navRef.current;
     const link = nav?.querySelector<HTMLElement>('[aria-current="location"]');
     if (!nav || !link) return;
-    const n = nav.getBoundingClientRect(), l = link.getBoundingClientRect();
+    const n = nav.getBoundingClientRect(),
+      l = link.getBoundingClientRect();
     if (l.left < n.left) nav.scrollBy({ left: l.left - n.left });
     else if (l.right > n.right) nav.scrollBy({ left: l.right - n.right });
   }, [active]);
@@ -68,16 +75,27 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-base/88 backdrop-blur-[14px]">
       <div className="flex h-16 items-center justify-between gap-5 px-6 nav:justify-start">
-        <a href="#map" aria-label="Voita home"><Logo /></a>
-        <nav ref={navRef} className="hidden flex-1 gap-1 overflow-x-auto [scrollbar-width:none] nav:flex">
+        <a href="#map" aria-label="Voita home">
+          <Logo />
+        </a>
+        <nav
+          ref={navRef}
+          className="hidden flex-1 gap-1 overflow-x-auto [scrollbar-width:none] nav:flex"
+        >
           {links.map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={id === active ? "location" : undefined}
-              className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-muted transition-colors hover:text-ink aria-[current=location]:bg-tint aria-[current=location]:text-ink">
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={id === active ? "location" : undefined}
+              className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-muted transition-colors hover:text-ink aria-[current=location]:bg-tint aria-[current=location]:text-ink"
+            >
               {label}
             </a>
           ))}
         </nav>
-        <a className={`${btnPrimary} ${btnSize.sm}`} href="#app">Get the app</a>
+        <a className={`${btnPrimary} ${btnSize.sm}`} href="#app">
+          Get the app
+        </a>
       </div>
     </header>
   );
