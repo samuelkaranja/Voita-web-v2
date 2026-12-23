@@ -3,12 +3,11 @@
 import { useRef, useState } from "react";
 import { SwapIcon } from "@/components/ui/icons";
 import { PLACES } from "@/lib/places";
-import { ROAD } from "@/lib/network";
-import { ORDER, TYPES } from "@/lib/pinTypes";
+import { ORDER, STATIC_TYPES, TYPES } from "@/lib/pinTypes";
 import type { Route } from "@/lib/routing";
 import { sample } from "@/lib/styles";
-import type { Pin, PinType } from "@/lib/types";
 import { PinIconSvg } from "./Glyph";
+import PinCard from "./PinCard";
 
 // Reports shown below 900px before "Show all" is pressed.
 const PREVIEW = 3;
@@ -20,16 +19,7 @@ interface Props {
   routes: Route[];
   pick: number;
   onPick: (i: number) => void;
-  visible: Record<PinType, boolean>;
-  onPin: (id: number) => void;
-}
-
-function subtitle(p: Pin) {
-  if (p.type === "scout")
-    return p.free ? "Scout · available now" : "Scout · on a visit";
-  if (p.type === "garage")
-    return p.st === "v" ? "Verified by Voita" : "Awaiting verification";
-  return p.st === "v" ? "Confirmed" : "Reported · not yet confirmed";
+  onSeen: (id: number) => void;
 }
 
 export default function RoutePanel({
@@ -39,11 +29,12 @@ export default function RoutePanel({
   routes,
   pick,
   onPick,
-  visible,
-  onPin,
+  onSeen,
 }: Props) {
   const fastest = Math.min(...routes.map((r) => r.min));
-  const list = routes[pick]?.list.filter((o) => visible[o.p.type]) ?? [];
+  const shown = (r: Route) =>
+    r.list.filter((o) => STATIC_TYPES.includes(o.p.type));
+  const list = routes[pick] ? shown(routes[pick]) : [];
 
   // Expansion belongs to one trip and route, so changing either closes the list.
   const listKey = `${from}>${to}>${pick}`;
@@ -134,17 +125,13 @@ export default function RoutePanel({
           </p>
         )}
         {routes.map((r, i) => {
-          const counts = ORDER.map(
-            (t) =>
-              [
-                t,
-                visible[t] ? r.list.filter((o) => o.p.type === t).length : 0,
-              ] as const,
-          ).filter(([, n]) => n);
-          const hazards = counts.reduce(
-            (s, [t, n]) => s + (TYPES[t].hz ? n : 0),
-            0,
-          );
+          const counts = ORDER.filter((t) => STATIC_TYPES.includes(t))
+            .map(
+              (t) => [t, r.list.filter((o) => o.p.type === t).length] as const,
+            )
+            .filter(([, n]) => n);
+          // hazards count every report on the route, not only the pins drawn on the map
+          const hazards = r.list.filter((o) => TYPES[o.p.type].hz).length;
           const isFastest = r.min === fastest && routes.length > 1;
           return (
             <button
@@ -187,7 +174,7 @@ export default function RoutePanel({
 
       <h2
         ref={headingRef}
-        className="scroll-mt-20 mb-2 mt-[22px] flex items-baseline justify-between text-[15px] tracking-[-0.01em]"
+        className="mb-2 mt-[22px] flex scroll-mt-20 items-baseline justify-between text-[15px] tracking-[-0.01em]"
       >
         On this route
         {routes.length > 0 && (
@@ -196,7 +183,7 @@ export default function RoutePanel({
           </span>
         )}
       </h2>
-      <ol id="route-reports">
+      <ol id="route-reports" className="grid gap-2.5">
         {list.map(({ p, d }, i) => (
           <li
             key={p.id}
@@ -204,23 +191,13 @@ export default function RoutePanel({
               !expanded && i >= PREVIEW ? "hidden map:list-item" : undefined
             }
           >
-            <button
-              onClick={() => onPin(p.id)}
-              className="grid w-full grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-2.5 border-t border-line px-0.5 py-2.5 text-left hover:bg-sunk"
-            >
-              <PinIconSvg type={p.type} pending={p.st === "p"} />
-              <span>
-                <span className="block text-[13.5px] font-semibold leading-[1.3]">
-                  {p.title}
-                </span>
-                <span className="mt-px block text-xs text-muted">
-                  {subtitle(p)} · {ROAD[p.rid].name}
-                </span>
-              </span>
-              <span className="text-[12.5px] font-bold text-muted tabular-nums">
-                {d.toFixed(1)} km
-              </span>
-            </button>
+            <PinCard
+              pin={p}
+              index={i + 1}
+              km={d}
+              onClose={() => {}}
+              onSeen={() => onSeen(p.id)}
+            />
           </li>
         ))}
       </ol>
@@ -229,7 +206,7 @@ export default function RoutePanel({
           onClick={toggleList}
           aria-expanded={expanded}
           aria-controls="route-reports"
-          className="flex h-11 w-full items-center justify-center gap-1.5 rounded-full border border-line bg-base text-sm font-semibold map:hidden"
+          className="mt-2.5 flex h-11 w-full items-center justify-center gap-1.5 rounded-full border border-line bg-base text-sm font-semibold map:hidden"
         >
           {expanded ? "Show fewer" : `Show all ${list.length} reports`}
           <svg
