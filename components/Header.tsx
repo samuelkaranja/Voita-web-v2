@@ -10,7 +10,9 @@ const links = [
   ["washrooms", "Washrooms"],
   ["groups", "Groups"],
   ["more", "Garages and Scouts"],
+  ["start", "Get started"],
   ["work", "Work with Voita"],
+  ["faq", "FAQs"],
 ];
 // Sections without a menu link; no link is highlighted while one is in view.
 const unlisted = ["app"];

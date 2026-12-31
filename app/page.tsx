@@ -8,6 +8,8 @@ import More from "@/components/sections/More";
 import Work from "@/components/sections/Work";
 import Cta from "@/components/sections/Cta";
 import Toaster from "@/components/ui/Toaster";
+import GetStarted from "@/components/sections/GetStarted";
+import Faqs from "@/components/sections/Faqs";
 
 export default function Home() {
   return (
@@ -18,7 +20,9 @@ export default function Home() {
       <Washrooms />
       <Groups />
       <More />
+      <GetStarted />
       <Work />
+      <Faqs />
       <Cta />
       <Footer />
       <Toaster />

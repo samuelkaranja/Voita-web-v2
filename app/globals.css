@@ -5,6 +5,7 @@
 :root {
   color-scheme: light dark;
   --s-base: light-dark(#ede7dc, #141a28);
+  /* --s-base: light-dark(#ffffff, #141a28); White background in light mode */
   --s-raised: light-dark(#f8f5ee, #1d2437);
   --s-sunk: light-dark(#e4dccb, #0f1521);
   --s-inv: light-dark(#28324b, #00c9a4);
@@ -27,8 +28,12 @@
   --m-green: light-dark(#dde9da, #16241f);
   --m-label: light-dark(#6b6459, #a8a093);
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
 
 @theme inline {
   --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
@@ -69,7 +74,9 @@
 }
 
 @layer base {
-  * { min-width: 0; }
+  * {
+    min-width: 0;
+  }
   body {
     background: var(--s-base);
     color: var(--t1);
@@ -78,18 +85,56 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
-  h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-  button, select { cursor: pointer; }
-  :focus-visible { outline: 2.5px solid #00967d; outline-offset: 2px; }
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2.5px solid #00967d;
+    outline-offset: 2px;
+  }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }
 
 /* SVG map text: paint-order halos are clearer as plain CSS. */
 @layer components {
-  .alab { font-size: 12px; font-weight: 600; fill: var(--m-label); paint-order: stroke; stroke: var(--m-land); stroke-width: 3px; text-anchor: middle; pointer-events: none; }
-  .alab-big { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
-  .alab-park { fill: light-dark(#4f7a4a, #7fa679); }
-  .rlab { font-weight: 600; fill: var(--m-label); paint-order: stroke; stroke: var(--m-road); pointer-events: none; }
+  .alab {
+    font-size: 12px;
+    font-weight: 600;
+    fill: var(--m-label);
+    paint-order: stroke;
+    stroke: var(--m-land);
+    stroke-width: 3px;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .alab-big {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .alab-park {
+    fill: light-dark(#4f7a4a, #7fa679);
+  }
+  .rlab {
+    font-weight: 600;
+    fill: var(--m-label);
+    paint-order: stroke;
+    stroke: var(--m-road);
+    pointer-events: none;
+  }
 }
